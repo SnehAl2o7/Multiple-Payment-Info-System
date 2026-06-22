@@ -1,0 +1,239 @@
+/* ============================================================================
+   INDEX.CSS — GLOBAL DESIGN SYSTEM
+   ============================================================================
+   This file establishes the foundational design system for the entire
+   application. It defines all CSS custom properties (design tokens),
+   typography, color palette, spacing, shadows, and global resets.
+   
+   Architecture:
+   - CSS Reset for cross-browser consistency
+   - Google Font import (Inter — clean, modern, highly readable)
+   - Custom Properties on :root for themeable design tokens
+   - Global body/html styling
+   - Custom scrollbar styling for dark theme
+   - Text selection styling
+   
+   Color Philosophy:
+   - Deep blue-gray backgrounds (NOT pure black — warmer, easier on eyes)
+   - Rich blue-indigo primary for actions and focus states
+   - Teal-green accent for success/highlights
+   - All colors use HSL for easy adjustment and consistency
+   ============================================================================ */
+
+/* --------------------------------------------------------------------------
+   Google Font — Inter
+   Inter is chosen for its excellent readability at all sizes, wide weight
+   range (300-800), and modern, neutral aesthetic perfect for fintech UIs.
+   -------------------------------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* --------------------------------------------------------------------------
+   CSS Reset
+   Normalizes default browser styling to ensure consistent rendering across
+   all browsers. Uses border-box model for intuitive sizing calculations.
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Design Tokens — CSS Custom Properties
+   All colors, spacing, shadows, radii, and transitions are defined here.
+   This enables easy theming and consistent design across all components.
+   -------------------------------------------------------------------------- */
+:root {
+  /* === Primary Colors ===
+     Rich blue-indigo palette — conveys trust, professionalism, and modernity.
+     Three shades for normal, light (hover/active), and dark (pressed) states. */
+  --primary: hsl(230, 75%, 55%);
+  --primary-light: hsl(230, 75%, 65%);
+  --primary-dark: hsl(230, 75%, 45%);
+
+  /* === Accent Color ===
+     Teal-green — used for success states, primary badges, and positive actions.
+     Provides visual contrast against the blue primary palette. */
+  --accent: hsl(160, 70%, 45%);
+
+  /* === Background & Surface Colors ===
+     Layered surface system creates visual depth without hard borders.
+     bg → surface → surface-2 → surface-3 (progressively lighter) */
+  --bg: hsl(225, 25%, 8%);           /* Deepest background — page body */
+  --surface: hsl(225, 20%, 12%);     /* Cards, panels, elevated elements */
+  --surface-2: hsl(225, 18%, 16%);   /* Input fields, nested surfaces */
+  --surface-3: hsl(225, 15%, 20%);   /* Hover states on surface-2 elements */
+
+  /* === Text Colors ===
+     Three-tier text hierarchy for clear information architecture.
+     Primary for headings/important text, secondary for body, muted for hints. */
+  --text-primary: hsl(220, 20%, 95%);
+  --text-secondary: hsl(220, 15%, 65%);
+  --text-muted: hsl(220, 10%, 45%);
+
+  /* === Border Color ===
+     Subtle border that provides structure without harsh visual separation.
+     Uses a mid-tone that sits between surface and surface-2. */
+  --border: hsl(225, 15%, 22%);
+
+  /* === Semantic Colors ===
+     Status-indicating colors for feedback, alerts, and state communication. */
+  --error: hsl(0, 75%, 55%);         /* Destructive actions, validation errors */
+  --success: hsl(145, 65%, 45%);     /* Confirmations, completed actions */
+  --warning: hsl(38, 92%, 55%);      /* Cautions, important notices */
+
+  /* === Shadows ===
+     Dark-mode appropriate shadows — use deep blacks with low alpha for
+     realistic depth perception on dark backgrounds. */
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3),
+               0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.4),
+               0 2px 4px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.5),
+               0 6px 10px rgba(0, 0, 0, 0.35);
+
+  /* === Border Radii ===
+     Consistent rounding scale — sm for buttons/inputs, md for cards,
+     lg for modals, xl for hero elements. */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  /* === Transitions ===
+     Three speeds for different interaction types:
+     - fast: micro-interactions (hover, focus)
+     - normal: state changes (toggle, expand)
+     - slow: entrance/exit animations */
+  --transition-fast: 150ms ease;
+  --transition-normal: 250ms ease;
+  --transition-slow: 400ms ease;
+}
+
+/* --------------------------------------------------------------------------
+   Global HTML & Body Styling
+   Sets up the base typography, background color, and text rendering
+   for the entire application.
+   -------------------------------------------------------------------------- */
+html {
+  /* Smooth scrolling for in-page anchor navigation */
+  scroll-behavior: smooth;
+  /* Prevent font-size boosting on mobile orientation change */
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    Oxygen, Ubuntu, Cantarell, sans-serif;
+  background-color: var(--bg);
+  color: var(--text-primary);
+  line-height: 1.6;
+  /* Improved text rendering on macOS/iOS */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  /* Prevent horizontal overflow from any errant absolute positioning */
+  overflow-x: hidden;
+  /* Minimum height ensures the page always fills the viewport */
+  min-height: 100vh;
+}
+
+/* Root element matches viewport height for flex layouts */
+#root {
+  min-height: 100vh;
+}
+
+/* --------------------------------------------------------------------------
+   Link Defaults
+   Remove default underline and set base color for all anchor elements.
+   Individual components override these as needed.
+   -------------------------------------------------------------------------- */
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* --------------------------------------------------------------------------
+   Image Defaults
+   Responsive images by default — prevents overflow and maintains ratio.
+   -------------------------------------------------------------------------- */
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --------------------------------------------------------------------------
+   Button & Input Defaults
+   Inherit font family so all form elements use Inter consistently.
+   -------------------------------------------------------------------------- */
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+/* Remove default button styling for custom button components */
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* --------------------------------------------------------------------------
+   List Defaults
+   Remove default list styling — components handle their own list display.
+   -------------------------------------------------------------------------- */
+ul, ol {
+  list-style: none;
+}
+
+/* --------------------------------------------------------------------------
+   Custom Scrollbar Styling
+   Thin, dark-themed scrollbar that blends with the dark UI.
+   Only styled for Webkit browsers (Chrome, Safari, Edge).
+   Firefox uses scrollbar-width/scrollbar-color properties.
+   -------------------------------------------------------------------------- */
+/* Webkit browsers (Chrome, Safari, Edge) */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: hsl(225, 15%, 25%);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(225, 15%, 35%);
+}
+
+/* Firefox scrollbar styling */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: hsl(225, 15%, 25%) transparent;
+}
+
+/* --------------------------------------------------------------------------
+   Text Selection Styling
+   Custom selection color that matches the app's primary color scheme.
+   Provides a cohesive feel even during text selection interactions.
+   -------------------------------------------------------------------------- */
+::selection {
+  background-color: hsla(230, 75%, 55%, 0.35);
+  color: var(--text-primary);
+}
+
+::-moz-selection {
+  background-color: hsla(230, 75%, 55%, 0.35);
+  color: var(--text-primary);
+}

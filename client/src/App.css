@@ -1,0 +1,150 @@
+/* ============================================================================
+   APP.CSS — GLOBAL LAYOUT & UTILITY CLASSES
+   ============================================================================
+   This file provides global layout containers, animation keyframes, and
+   accessibility styles that are shared across all pages and components.
+   
+   Layout System:
+   - .app-container: Full-page flex column for consistent page structure
+   - .mobile-container: Constrains user panel to 480px (mobile-app feel)
+   - .desktop-container: Full-width container for admin dashboard (1400px max)
+   
+   Animation Library:
+   - fadeIn, slideUp, slideDown, scaleIn — reusable entrance animations
+   - shimmer — loading placeholder animation
+   
+   Accessibility:
+   - :focus-visible styles for keyboard navigation
+   ============================================================================ */
+
+/* --------------------------------------------------------------------------
+   Main App Container
+   Flex column ensures the footer (if added later) sticks to the bottom.
+   -------------------------------------------------------------------------- */
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Container — User Panel Layout
+   Constrains content to 480px width, centered horizontally.
+   Creates a mobile-app-like experience on desktop screens.
+   16px padding on small screens prevents edge-to-edge content.
+   -------------------------------------------------------------------------- */
+.mobile-container {
+  max-width: 480px;
+  margin: 0 auto;
+  padding: 16px;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Desktop Container — Admin Panel Layout
+   Wide container for data-dense admin views.
+   1400px max width prevents ultra-wide readability issues.
+   24px padding gives breathing room on standard displays.
+   -------------------------------------------------------------------------- */
+.desktop-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+  width: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Animation Keyframes
+   Reusable animations for consistent entrance effects across the app.
+   Components reference these by name in their CSS modules.
+   -------------------------------------------------------------------------- */
+
+/* fadeIn: Simple opacity transition — universal entrance animation */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* slideUp: Content slides up from below with fade — great for modals/cards */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* slideDown: Content slides down from above — used for error messages, dropdowns */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* scaleIn: Content scales up from center — used for modal/card entrances */
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* shimmer: Loading placeholder animation — sweeping highlight effect
+   Used in skeleton screens and loading states to indicate content is loading */
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   Focus-Visible Styles — Accessibility
+   Provides a clear, visible focus indicator for keyboard users while
+   hiding it for mouse/touch users (via :focus-visible pseudo-class).
+   Uses the primary color glow for a cohesive look.
+   -------------------------------------------------------------------------- */
+:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: 2px;
+}
+
+/* Remove default focus for mouse users — only show for keyboard navigation */
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* --------------------------------------------------------------------------
+   Visually Hidden Utility
+   Hides content visually while keeping it accessible to screen readers.
+   Used for form labels and other accessibility-critical elements.
+   -------------------------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border-width: 0;
+}

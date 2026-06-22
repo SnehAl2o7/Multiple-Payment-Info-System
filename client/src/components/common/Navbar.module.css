@@ -1,0 +1,220 @@
+/* ============================================================================
+   NAVBAR.MODULE.CSS — NAVIGATION BAR STYLES
+   ============================================================================
+   Sticky navigation bar with glassmorphism effect. Provides consistent
+   branding and navigation across all pages of the application.
+   
+   Design:
+   - Glassmorphism: semi-transparent background with backdrop-filter blur
+   - Sticky positioning: stays visible during scroll
+   - Responsive: adapts layout for mobile screens
+   - Subtle border-bottom for visual separation from page content
+   ============================================================================ */
+
+/* --------------------------------------------------------------------------
+   Navbar Wrapper
+   Sticky top positioning ensures the navbar is always visible.
+   Glassmorphism effect via backdrop-filter blur on semi-transparent bg.
+   High z-index keeps it above page content but below modals/toasts.
+   -------------------------------------------------------------------------- */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  background: hsla(225, 20%, 12%, 0.8);
+  border-bottom: 1px solid var(--border);
+  padding: 0 24px;
+  height: 64px;
+}
+
+/* --------------------------------------------------------------------------
+   Nav Content — Inner container
+   Constrains the navbar content to max-width and centers it.
+   Flex layout positions logo on the left, user section on the right.
+   -------------------------------------------------------------------------- */
+.navContent {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100%;
+}
+
+/* --------------------------------------------------------------------------
+   Logo — App branding
+   Icon + text combination for the "PayVault" brand.
+   Color gradient on hover adds a subtle interactive touch.
+   -------------------------------------------------------------------------- */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.logo:hover {
+  opacity: 0.9;
+}
+
+/* Logo icon — uses the primary color for brand recognition */
+.logoIcon {
+  color: var(--primary);
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+}
+
+/* --------------------------------------------------------------------------
+   User Section — Authenticated user info and actions
+   Displays username, role badge, and logout button when logged in.
+   -------------------------------------------------------------------------- */
+.userSection {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+/* Username display — subtle secondary color */
+.userInfo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.userIcon {
+  color: var(--text-muted);
+  font-size: 16px;
+  display: flex;
+}
+
+.username {
+  color: var(--text-secondary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+/* --------------------------------------------------------------------------
+   Admin Badge — Role indicator
+   Small pill-shaped badge with gradient background.
+   Only shown when the logged-in user has admin privileges.
+   -------------------------------------------------------------------------- */
+.adminBadge {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.adminBadgeIcon {
+  font-size: 12px;
+  display: flex;
+}
+
+/* --------------------------------------------------------------------------
+   Logout Button
+   Minimal border button that turns red on hover to indicate
+   the destructive nature of the action (ending the session).
+   -------------------------------------------------------------------------- */
+.logoutBtn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: var(--transition-fast);
+}
+
+.logoutBtn:hover {
+  border-color: var(--error);
+  color: var(--error);
+  background: hsla(0, 75%, 55%, 0.08);
+}
+
+.logoutIcon {
+  font-size: 16px;
+  display: flex;
+}
+
+/* --------------------------------------------------------------------------
+   Auth Links — Login/Register links for unauthenticated users
+   -------------------------------------------------------------------------- */
+.authLinks {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.authLink {
+  color: var(--text-secondary);
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  transition: var(--transition-fast);
+}
+
+.authLink:hover {
+  color: var(--primary);
+  background: hsla(230, 75%, 55%, 0.08);
+}
+
+/* Primary auth link (Register) — more prominent styling */
+.authLinkPrimary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  font-weight: 600;
+}
+
+.authLinkPrimary:hover {
+  color: white;
+  opacity: 0.9;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+}
+
+/* --------------------------------------------------------------------------
+   Responsive — Mobile Adjustments
+   On small screens: reduce padding, font sizes, and hide non-essential text
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .navbar {
+    padding: 0 16px;
+  }
+
+  .username {
+    display: none;
+  }
+
+  .userIcon {
+    display: none;
+  }
+
+  .logoutBtn {
+    padding: 6px 12px;
+    font-size: 12px;
+  }
+
+  .logo {
+    font-size: 18px;
+  }
+}

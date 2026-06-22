@@ -1,0 +1,164 @@
+/* ============================================================================
+   TOAST.MODULE.CSS — TOAST NOTIFICATION STYLES
+   ============================================================================
+   Styles for the toast notification system. Toasts appear in the top-right
+   corner, slide in from the right, and are color-coded by type.
+   
+   Design:
+   - Semi-transparent backgrounds with colored left border
+   - Slide-in/slide-out animations for smooth entrance/exit
+   - Icon + message + dismiss button layout
+   - Stacked vertically with gap between multiple toasts
+   ============================================================================ */
+
+/* --------------------------------------------------------------------------
+   Toast Container — Fixed Position Wrapper
+   Holds all active toasts in the top-right corner of the viewport.
+   z-index 10000 ensures toasts appear above everything (modals, etc).
+   -------------------------------------------------------------------------- */
+.container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  /* Prevent container from blocking clicks on elements below */
+  pointer-events: none;
+}
+
+/* --------------------------------------------------------------------------
+   Individual Toast
+   Each toast is a horizontal bar with icon, message, and dismiss button.
+   pointer-events: all re-enables interaction on the toast itself.
+   -------------------------------------------------------------------------- */
+.toast {
+  padding: 14px 20px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 320px;
+  max-width: 420px;
+  box-shadow: var(--shadow-lg);
+  animation: slideInRight 0.3s ease forwards;
+  pointer-events: all;
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+}
+
+/* --------------------------------------------------------------------------
+   Toast Type Variants — Color-coded backgrounds and left borders
+   Each type has a semi-transparent tinted background and solid left border
+   in the status color for quick visual identification.
+   -------------------------------------------------------------------------- */
+
+/* Success Toast — Green tint: confirmations, completed actions */
+.success {
+  background: hsla(145, 65%, 45%, 0.12);
+  border-left: 4px solid var(--success);
+}
+
+/* Error Toast — Red tint: failures, validation errors */
+.error {
+  background: hsla(0, 75%, 55%, 0.12);
+  border-left: 4px solid var(--error);
+}
+
+/* Info Toast — Blue tint: general notifications, processing updates */
+.info {
+  background: hsla(230, 75%, 55%, 0.12);
+  border-left: 4px solid var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Toast Icon — Status indicator icon
+   Color matches the toast type for consistent visual language.
+   -------------------------------------------------------------------------- */
+.icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.success .icon {
+  color: var(--success);
+}
+
+.error .icon {
+  color: var(--error);
+}
+
+.info .icon {
+  color: var(--primary);
+}
+
+/* --------------------------------------------------------------------------
+   Toast Message Text
+   Fills available space between icon and dismiss button.
+   -------------------------------------------------------------------------- */
+.message {
+  flex: 1;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Dismiss Button — Close (×) icon button
+   Minimal style that becomes more visible on hover.
+   -------------------------------------------------------------------------- */
+.dismissBtn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: var(--transition-fast);
+  flex-shrink: 0;
+}
+
+.dismissBtn:hover {
+  color: var(--text-primary);
+  background: hsla(220, 20%, 95%, 0.1);
+}
+
+/* --------------------------------------------------------------------------
+   Exit State — Applied when toast is being dismissed
+   Triggers the slide-out animation before the toast is removed from DOM.
+   -------------------------------------------------------------------------- */
+.exiting {
+  animation: slideOutRight 0.3s ease forwards;
+}
+
+/* --------------------------------------------------------------------------
+   Animations
+   slideInRight: Toast enters from the right edge
+   slideOutRight: Toast exits to the right edge with fade
+   -------------------------------------------------------------------------- */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
