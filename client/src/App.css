@@ -1,142 +1,477 @@
 /* ============================================================================
-   APP.CSS — GLOBAL LAYOUT & UTILITY CLASSES
-   ============================================================================
-   This file provides global layout containers, animation keyframes, and
-   accessibility styles that are shared across all pages and components.
-   
-   Layout System:
-   - .app-container: Full-page flex column for consistent page structure
-   - .mobile-container: Constrains user panel to 480px (mobile-app feel)
-   - .desktop-container: Full-width container for admin dashboard (1400px max)
-   
-   Animation Library:
-   - fadeIn, slideUp, slideDown, scaleIn — reusable entrance animations
-   - shimmer — loading placeholder animation
-   
-   Accessibility:
-   - :focus-visible styles for keyboard navigation
+   APP.CSS — GLOBAL LAYOUT & COMPONENT STYLES
    ============================================================================ */
 
 /* --------------------------------------------------------------------------
    Main App Container
-   Flex column ensures the footer (if added later) sticks to the bottom.
    -------------------------------------------------------------------------- */
 .app-container {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  background-color: var(--bg);
 }
 
 /* --------------------------------------------------------------------------
-   Mobile Container — User Panel Layout
-   Constrains content to 480px width, centered horizontally.
-   Creates a mobile-app-like experience on desktop screens.
-   16px padding on small screens prevents edge-to-edge content.
+   Layout Containers
    -------------------------------------------------------------------------- */
 .mobile-container {
-  max-width: 480px;
+  max-width: 520px;
   margin: 0 auto;
   padding: 16px;
   width: 100%;
 }
 
 /* --------------------------------------------------------------------------
-   Desktop Container — Admin Panel Layout
-   Wide container for data-dense admin views.
-   1400px max width prevents ultra-wide readability issues.
-   24px padding gives breathing room on standard displays.
+   Card Component — Used for auth forms and payment forms
    -------------------------------------------------------------------------- */
-.desktop-container {
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 24px;
+.card {
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  width: 100%;
+  box-shadow: var(--shadow-md);
+}
+
+.card-header {
+  text-align: center;
+  margin-bottom: 1.75rem;
+}
+
+.card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 0.375rem;
+}
+
+.card-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* --------------------------------------------------------------------------
+   Form Styles
+   -------------------------------------------------------------------------- */
+.form-group {
+  margin-bottom: 1.25rem;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.01em;
+}
+
+.form-input {
+  width: 100%;
+  padding: 0.6875rem 0.875rem;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  background-color: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+  outline: none;
+}
+
+.form-input:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px hsla(230, 75%, 55%, 0.15);
+}
+
+.form-input::placeholder {
+  color: var(--text-muted);
+}
+
+.form-input:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+select.form-input {
+  cursor: pointer;
+  appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' fill='%236c7086' viewBox='0 0 16 16'%3E%3Cpath d='M4.646 5.646a.5.5 0 0 1 .708 0L8 8.293l2.646-2.647a.5.5 0 0 1 .708.708l-3 3a.5.5 0 0 1-.708 0l-3-3a.5.5 0 0 1 0-.708z'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.75rem center;
+  padding-right: 2.25rem;
+}
+
+.form-error {
+  font-size: 0.8125rem;
+  color: var(--error);
+  margin-top: 0.375rem;
+}
+
+/* --------------------------------------------------------------------------
+   Checkbox Label
+   -------------------------------------------------------------------------- */
+.checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--primary);
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   Button Styles
+   -------------------------------------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.6875rem 1.25rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  border-radius: var(--radius-sm);
+  border: none;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  width: 100%;
+  line-height: 1.4;
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-sm);
+}
+
+.btn-primary:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-secondary {
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+}
+
+.btn-secondary:hover {
+  background: var(--surface-3);
+  color: var(--text-primary);
+}
+
+/* --------------------------------------------------------------------------
+   Auth Link — "Already have account?" / "Don't have account?"
+   -------------------------------------------------------------------------- */
+.auth-link {
+  text-align: center;
+  margin-top: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.auth-link a {
+  color: var(--primary-light);
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.auth-link a:hover {
+  text-decoration: underline;
+}
+
+/* --------------------------------------------------------------------------
+   Dashboard Styles
+   -------------------------------------------------------------------------- */
+.dashboard {
   width: 100%;
 }
 
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+  gap: 1rem;
+}
+
+.dashboard-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.dashboard-subtitle {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
 /* --------------------------------------------------------------------------
-   Animation Keyframes
-   Reusable animations for consistent entrance effects across the app.
-   Components reference these by name in their CSS modules.
+   Payment Method Grid — Type Selection
    -------------------------------------------------------------------------- */
-
-/* fadeIn: Simple opacity transition — universal entrance animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.payment-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 0.75rem;
 }
 
-/* slideUp: Content slides up from below with fade — great for modals/cards */
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.payment-method-card {
+  background: var(--surface);
+  border: 2px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.25rem 1rem;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-align: center;
 }
 
-/* slideDown: Content slides down from above — used for error messages, dropdowns */
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    transform: translateY(-10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.payment-method-card:hover {
+  border-color: var(--primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
 
-/* scaleIn: Content scales up from center — used for modal/card entrances */
-@keyframes scaleIn {
-  from {
-    opacity: 0;
-    transform: scale(0.95);
-  }
-  to {
-    opacity: 1;
-    transform: scale(1);
-  }
+.payment-method-card.selected {
+  border-color: var(--primary);
+  background: hsla(230, 75%, 55%, 0.08);
 }
 
-/* shimmer: Loading placeholder animation — sweeping highlight effect
-   Used in skeleton screens and loading states to indicate content is loading */
-@keyframes shimmer {
-  0% {
-    background-position: -200% 0;
-  }
-  100% {
-    background-position: 200% 0;
-  }
+.payment-method-icon {
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.payment-method-name {
+  font-weight: 600;
+  font-size: 0.875rem;
+  color: var(--text-primary);
 }
 
 /* --------------------------------------------------------------------------
-   Focus-Visible Styles — Accessibility
-   Provides a clear, visible focus indicator for keyboard users while
-   hiding it for mouse/touch users (via :focus-visible pseudo-class).
-   Uses the primary color glow for a cohesive look.
+   Payment List — Dashboard Items
+   -------------------------------------------------------------------------- */
+.payment-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.payment-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.125rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.75rem;
+  transition: border-color var(--transition-fast);
+}
+
+.payment-item:hover {
+  border-color: var(--primary);
+}
+
+.payment-item-primary {
+  border-color: hsla(230, 75%, 55%, 0.4);
+  background: hsla(230, 75%, 55%, 0.04);
+}
+
+.payment-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.payment-item-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-2);
+  border-radius: var(--radius-sm);
+}
+
+.payment-item-info {
+  min-width: 0;
+}
+
+.payment-item-type {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--text-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.primary-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-light));
+  color: white;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.payment-item-detail {
+  font-size: 0.8125rem;
+  color: var(--text-muted);
+  margin-top: 0.125rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.payment-item-actions {
+  display: flex;
+  gap: 0.375rem;
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Action Buttons — Edit, Delete, Set Primary
+   -------------------------------------------------------------------------- */
+.action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  text-decoration: none;
+  font-size: 14px;
+}
+
+.action-btn:hover {
+  color: var(--text-primary);
+  border-color: var(--text-muted);
+}
+
+.action-btn-star:hover {
+  color: var(--warning);
+  border-color: var(--warning);
+  background: hsla(38, 92%, 55%, 0.08);
+}
+
+.action-btn-edit:hover {
+  color: var(--primary-light);
+  border-color: var(--primary);
+  background: hsla(230, 75%, 55%, 0.08);
+}
+
+.action-btn-delete:hover {
+  color: var(--error);
+  border-color: var(--error);
+  background: hsla(0, 75%, 55%, 0.08);
+}
+
+.action-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* --------------------------------------------------------------------------
+   Empty State
+   -------------------------------------------------------------------------- */
+.empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  background: var(--surface);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-lg);
+}
+
+.empty-state-icon {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+}
+
+.empty-state-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.empty-state-text {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* --------------------------------------------------------------------------
+   Animations
+   -------------------------------------------------------------------------- */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.fade-in {
+  animation: scaleIn 0.25s ease-out;
+}
+
+/* --------------------------------------------------------------------------
+   Accessibility
    -------------------------------------------------------------------------- */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
 }
 
-/* Remove default focus for mouse users — only show for keyboard navigation */
 :focus:not(:focus-visible) {
   outline: none;
 }
 
-/* --------------------------------------------------------------------------
-   Visually Hidden Utility
-   Hides content visually while keeping it accessible to screen readers.
-   Used for form labels and other accessibility-critical elements.
-   -------------------------------------------------------------------------- */
 .sr-only {
   position: absolute;
   width: 1px;
@@ -147,4 +482,34 @@
   clip: rect(0, 0, 0, 0);
   white-space: nowrap;
   border-width: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive Adjustments
+   -------------------------------------------------------------------------- */
+@media (max-width: 480px) {
+  .mobile-container {
+    padding: 12px;
+  }
+
+  .card {
+    padding: 1.5rem;
+  }
+
+  .dashboard-header {
+    flex-direction: column;
+  }
+
+  .payment-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .payment-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .payment-item-actions {
+    align-self: flex-end;
+  }
 }

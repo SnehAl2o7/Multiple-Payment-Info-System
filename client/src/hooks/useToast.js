@@ -29,7 +29,7 @@ import { useState, useCallback } from 'react';
  *   - showToast: Function to display a new toast
  *   - removeToast: Function to manually dismiss a toast by ID
  */
-const useToast = () => {
+export function useToast() {
   /* Array of active toast objects.
      Each toast: { id: number, message: string, type: string, visible: boolean }
      The 'visible' flag enables exit animations before removal. */
@@ -91,7 +91,15 @@ const useToast = () => {
     }, 300);
   }, []);
 
-  return { toasts, showToast, removeToast };
-};
+  const showSuccess = useCallback((message, duration) => {
+    showToast(message, 'success', duration);
+  }, [showToast]);
+
+  const showError = useCallback((message, duration) => {
+    showToast(message, 'error', duration);
+  }, [showToast]);
+
+  return { toasts, showToast, showSuccess, showError, removeToast };
+}
 
 export default useToast;
