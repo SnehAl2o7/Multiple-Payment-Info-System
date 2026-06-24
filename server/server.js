@@ -95,7 +95,10 @@ const app = express();
  */
 app.use(
   cors({
-    origin: process.env.ALLOWED_ORIGIN || 'http://localhost:5173',
+    origin: [
+      'http://localhost:5173',                           // Keeps local testing working
+      'https://multiple-payment-agent.netlify.app'       // Allows your live Netlify frontend
+    ],
     credentials: true, // Allow cookies/auth headers to be sent
   })
 );
