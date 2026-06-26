@@ -124,6 +124,27 @@
   display: flex;
 }
 
+/* Admin Panel link — navigates to /admin */
+.adminLink {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-secondary);
+  font-size: 13px;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  text-decoration: none;
+  transition: var(--transition-fast);
+}
+
+.adminLink:hover {
+  color: var(--primary-light);
+  border-color: var(--primary);
+  background: hsla(230, 75%, 55%, 0.08);
+}
+
 /* --------------------------------------------------------------------------
    Logout Button
    Minimal border button that turns red on hover to indicate

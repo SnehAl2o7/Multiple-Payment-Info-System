@@ -1,4 +1,4 @@
-import { Routes, Route, Navigate } from 'react-router-dom';
+import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
 import Navbar from './components/common/Navbar';
 import ProtectedRoute from './components/common/ProtectedRoute';
 import Login from './components/auth/Login';
@@ -7,13 +7,17 @@ import Dashboard from './components/payment/Dashboard';
 import PaymentTypeSelection from './components/payment/PaymentTypeSelection';
 import PaymentForm from './components/payment/PaymentForm';
 import EditPaymentForm from './components/payment/EditPaymentForm';
+import AdminPanel from './components/admin/AdminPanel';
 import './App.css';
 
 function App() {
+  const location = useLocation();
+  const isAdminRoute = location.pathname === '/admin';
+
   return (
     <div className="app-container">
       <Navbar />
-      <main className="mobile-container" style={{ paddingTop: '24px' }}>
+      <main className={isAdminRoute ? 'admin-container' : 'mobile-container'} style={{ paddingTop: '24px' }}>
         <Routes>
           {/* Auth routes */}
           <Route path="/login" element={<Login />} />
@@ -38,6 +42,13 @@ function App() {
           <Route path="/payment/edit/:id" element={
             <ProtectedRoute>
               <EditPaymentForm />
+            </ProtectedRoute>
+          } />
+
+          {/* Admin route */}
+          <Route path="/admin" element={
+            <ProtectedRoute adminOnly>
+              <AdminPanel />
             </ProtectedRoute>
           } />
 

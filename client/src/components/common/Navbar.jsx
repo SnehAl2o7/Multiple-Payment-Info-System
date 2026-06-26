@@ -1,6 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
-import { FiShield, FiLogOut, FiUser } from 'react-icons/fi';
+import { FiShield, FiLogOut, FiUser, FiUsers } from 'react-icons/fi';
 import styles from './Navbar.module.css';
 
 function Navbar() {
@@ -28,6 +28,12 @@ function Navbar() {
                 <span className={styles.adminBadgeIcon}><FiShield /></span>
                 Admin
               </span>
+            )}
+            {user?.role === 'admin' && (
+              <Link to="/admin" className={styles.adminLink}>
+                <FiUsers size={14} />
+                <span>Admin Panel</span>
+              </Link>
             )}
             <button onClick={logout} className={styles.logoutBtn}>
               <span className={styles.logoutIcon}><FiLogOut /></span>
