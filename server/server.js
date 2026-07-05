@@ -140,7 +140,7 @@ app.use(express.urlencoded({ extended: true }));
  * POST /api/auth/register when mounted at /api/auth.
  */
 app.use('/api/auth', authRoutes);
-app.use('/api/payments', paymentRoutes);
+app.use('/api/payment', paymentRoutes);
 app.use('/api/admin/payments', adminRoutes);
 
 /**
@@ -243,7 +243,7 @@ app.use((err, req, res, next) => {
 const PORT = process.env.PORT || 5000;
 
 connectDB().then(() => {
-  app.listen(PORT, () => {
+  app.listen(PORT, '0.0.0.0',() => {
     console.log('');
     console.log('============================================');
     console.log(`🚀 Server running on port ${PORT}`);
